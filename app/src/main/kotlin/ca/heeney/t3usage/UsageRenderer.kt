@@ -155,7 +155,10 @@ class UsageRenderer(context: Context, private val showLeft: Boolean = true) {
                 (if (ahead) redCanvas else monoCanvas).drawText(text, x1 - width, textBaseline, paint)
                 resetRoom -= width + d(LABEL_GAP)
             }
-            monoCanvas.drawText(clip("RESETS " + resetLabel(window.resetsAt, now), resetRoom, smallPaint), x0, textBaseline, smallPaint)
+            // Narrow widgets drop the word before they truncate the time itself.
+            val time = resetLabel(window.resetsAt, now)
+            val reset = "RESETS $time".takeIf { smallPaint.measureText(it) <= resetRoom } ?: time
+            monoCanvas.drawText(clip(reset, resetRoom, smallPaint), x0, textBaseline, smallPaint)
         }
         return strip.layers()
     }
@@ -465,23 +468,23 @@ class UsageRenderer(context: Context, private val showLeft: Boolean = true) {
         private const val DESIGN_CONTENT_W = 132f
         private const val MIN_K = 0.6f
         private const val MAX_K = 1.25f
-        private const val HEAD_TEXT = 11f
-        private const val HEAD_DOT = 5f
+        private const val HEAD_TEXT = 13f
+        private const val HEAD_DOT = 5.5f
         private const val HEAD_DOT_GAP = 6f
         private const val HEAD_GAP = 8f
-        private const val PCT_TEXT = 18f
-        private const val LABEL_TEXT = 8.5f
+        private const val PCT_TEXT = 21f
+        private const val LABEL_TEXT = 10f
         private const val LABEL_GAP = 6f
-        private const val SMALL_TEXT = 8f
-        private const val LINE1_H = 18f
-        private const val LINE1_GAP = 7f // room for the pace marker's extra top dot
+        private const val SMALL_TEXT = 9f
+        private const val LINE1_H = 21f
+        private const val LINE1_GAP = 6f // room for the pace marker's extra top dot
         private const val DOT = 3f
         private const val PITCH = 5f
         private const val ROW_GAP = 2f
         private const val BAR_ROWS = 3
-        private const val BAR_GAP = 7f // room for the pace marker's extra bottom dot
-        private const val RESET_H = 10f
-        private const val WIN_GAP = 9f
+        private const val BAR_GAP = 6f // room for the pace marker's extra bottom dot
+        private const val RESET_H = 11f
+        private const val WIN_GAP = 8f
         private const val WINDOW_H = LINE1_H + LINE1_GAP + BAR_ROWS * DOT + (BAR_ROWS - 1) * ROW_GAP + BAR_GAP + RESET_H + WIN_GAP
         private const val SEP_TOP = 1f
         private const val SEP_DOT = 1.5f
@@ -489,12 +492,12 @@ class UsageRenderer(context: Context, private val showLeft: Boolean = true) {
         private const val SEP_BOTTOM = 10f
         private const val SEPARATOR_H = SEP_TOP + SEP_DOT + SEP_BOTTOM
         /** Smallest shrink accepted to fit every row on a single non-scrolling screen. */
-        private const val MIN_FIT = 0.85f
+        private const val MIN_FIT = 0.92f
         /** Smallest shrink accepted to land a clean whole-row cut in a scrolling widget (e.g. 2x2). */
         private const val MIN_SCROLL_FIT = 0.78f
         /** Largest stretch above width scale accepted to land a clean whole-row cut. */
         private const val MAX_STRETCH = 1.08f
-        private const val FOOT_H = 10f
+        private const val FOOT_H = 11f
         private const val FOOT_GAP = 8f
         /** Smaller top gap inside the pinned footer because the last visible window already carries [WIN_GAP]. */
         private const val SCROLL_FOOT_GAP = 4f
